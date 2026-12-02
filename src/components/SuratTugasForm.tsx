@@ -246,18 +246,18 @@ export default function SuratTugasForm() {
           </div>
 
           {!isFinalDocument && <div className="absolute inset-x-0 top-1/2 -rotate-12 text-center text-6xl font-black text-slate-200/60 pointer-events-none">DRAFT</div>}
-          <div className="mt-8 text-center"><h3 className="font-bold underline tracking-wide">SURAT TUGAS</h3><p className="text-sm mt-1">Nomor: {documentData.nomorSurat}</p></div>
-          <div className="mt-8 text-sm leading-7">
+          <div className="mt-8 print:mt-4 text-center"><h3 className="font-bold underline tracking-wide">SURAT TUGAS</h3><p className="text-sm mt-1">Nomor: {documentData.nomorSurat}</p></div>
+          <div className="mt-8 print:mt-4 text-sm leading-7 print:leading-5">
             <p>{documentData.dasarSurat}</p>
-            <p className="mt-4">Dengan ini menugaskan kepada:</p>
-            <table className="w-full mt-3 border border-slate-800 text-sm leading-snug"><thead><tr className="border-b border-slate-800"><th className="w-12 border-r border-slate-800 py-1">No</th><th className="border-r border-slate-800 py-1">Nama</th><th className="w-40 border-r border-slate-800 py-1">NUPTK/NIP</th><th className="w-32 py-1">Keterangan</th></tr></thead><tbody><tr className="border-b border-slate-800"><td className="border-r border-slate-800 text-center py-1">1</td><td className="border-r border-slate-800 px-3 py-1">{documentData.ketua || '-'}</td><td className="border-r border-slate-800 px-3 py-1 text-center">{documentData.ketuaNuptk || '-'}</td><td className="text-center py-1">Ketua</td></tr>{documentData.anggota.map((item, index) => <tr key={`${item.nama}-${index}`} className="border-b border-slate-800 last:border-b-0"><td className="border-r border-slate-800 text-center py-1">{index + 2}</td><td className="border-r border-slate-800 px-3 py-1">{item.nama}</td><td className="border-r border-slate-800 px-3 py-1 text-center">{item.nuptk || '-'}</td><td className="text-center py-1">Anggota</td></tr>)}</tbody></table>
-            <p className="mt-5">Untuk melaksanakan kegiatan <strong>{documentData.namaKegiatan || '-'}</strong> yang dilaksanakan pada:</p>
-            <table className="mt-3 text-sm"><tbody><tr><td className="w-32 py-1">Tanggal</td><td className="w-4">:</td><td>{formatDate(documentData.tanggalMulai)} sampai {formatDate(documentData.tanggalSelesai)}</td></tr><tr><td className="py-1">Tempat</td><td>:</td><td>{documentData.lokasi || '-'}</td></tr><tr><td className="py-1">Program Studi</td><td>:</td><td>{documentData.prodi}</td></tr></tbody></table>
+            <p className="mt-4 print:mt-2">Dengan ini menugaskan kepada:</p>
+            <table className="w-full mt-3 border border-slate-800 text-sm leading-snug print:leading-tight"><thead><tr className="border-b border-slate-800"><th className="w-12 border-r border-slate-800 py-1 print:py-0.5">No</th><th className="border-r border-slate-800 py-1 print:py-0.5">Nama</th><th className="w-40 border-r border-slate-800 py-1 print:py-0.5">NUPTK/NIP</th><th className="w-32 py-1 print:py-0.5">Keterangan</th></tr></thead><tbody><tr className="border-b border-slate-800"><td className="border-r border-slate-800 text-center py-1 print:py-0.5">1</td><td className="border-r border-slate-800 px-3 py-1 print:py-0.5">{documentData.ketua || '-'}</td><td className="border-r border-slate-800 px-3 py-1 text-center">{documentData.ketuaNuptk || '-'}</td><td className="text-center py-1 print:py-0.5">Ketua</td></tr>{documentData.anggota.map((item, index) => <tr key={`${item.nama}-${index}`} className="border-b border-slate-800 last:border-b-0"><td className="border-r border-slate-800 text-center py-1 print:py-0.5">{index + 2}</td><td className="border-r border-slate-800 px-3 py-1 print:py-0.5">{item.nama}</td><td className="border-r border-slate-800 px-3 py-1 text-center">{item.nuptk || '-'}</td><td className="text-center py-1 print:py-0.5">Anggota</td></tr>)}</tbody></table>
+            <p className="mt-5 print:mt-3">Untuk melaksanakan kegiatan <strong>{documentData.namaKegiatan || '-'}</strong> yang dilaksanakan pada:</p>
+            <table className="mt-3 print:mt-1 text-sm"><tbody><tr><td className="w-32 py-1 print:py-0.5">Tanggal</td><td className="w-4">:</td><td>{formatDate(documentData.tanggalMulai)} sampai {formatDate(documentData.tanggalSelesai)}</td></tr><tr><td className="py-1 print:py-0.5">Tempat</td><td>:</td><td>{documentData.lokasi || '-'}</td></tr><tr><td className="py-1 print:py-0.5">Program Studi</td><td>:</td><td>{documentData.prodi}</td></tr></tbody></table>
             {documentData.lampiranFileNames.length > 0 && <div className="mt-4"><p className="font-semibold flex items-center gap-2"><Paperclip className="w-4 h-4" />Lampiran:</p><ol className="list-decimal pl-5">{documentData.lampiranFileNames.map(file => <li key={file}>{file}</li>)}</ol></div>}
-            <p className="mt-5">Demikian surat tugas ini dibuat untuk dilaksanakan dengan penuh tanggung jawab dan dipergunakan sebagaimana mestinya.</p>
+            <p className="mt-5 print:mt-3">Demikian surat tugas ini dibuat untuk dilaksanakan dengan penuh tanggung jawab dan dipergunakan sebagaimana mestinya.</p>
           </div>
 
-          <div className="print-keep mt-10 flex justify-between items-end text-sm">
+          <div className="print-keep mt-10 print:mt-4 flex justify-between items-end text-sm">
             <div className="space-y-2">
               <DocumentQr documentId={selectedFinal?.id} />
               <p className="text-[10px] leading-tight max-w-32 break-all">ID: {selectedFinal?.id || 'draft'}</p>
@@ -265,12 +265,12 @@ export default function SuratTugasForm() {
             <div className="w-72 text-center relative pt-1">
               <p>Tanjung Redeb, {formatDate(documentData.tanggalMulai)}</p><p>{signatory.role}</p>
               {isFinalDocument && signatory.combinedImage ? (
-                <img src={signatory.image} alt={`Tanda tangan, stempel UPPM, dan nama ${signatory.name}`} className="mx-auto mt-3 w-48 h-auto object-contain mix-blend-multiply" />
+                <img src={signatory.image} alt={`Tanda tangan, stempel UPPM, dan nama ${signatory.name}`} className="mx-auto mt-3 print:mt-1 w-48 print:w-40 h-auto object-contain mix-blend-multiply" />
               ) : (
                 <>
-                  {isFinalDocument && <img src="/assets/stempel-uppm.png" alt="Stempel UPPM" className="absolute left-6 top-16 w-28 h-28 object-contain opacity-80 mix-blend-multiply" />}
-                  {isFinalDocument && <img src={signatory.image} alt={`Tanda tangan ${signatory.name}`} className="absolute left-1/2 -translate-x-1/2 top-14 w-44 h-24 object-contain mix-blend-multiply" />}
-                  <div className="h-36" />
+                  {isFinalDocument && <img src="/assets/stempel-uppm.png" alt="Stempel UPPM" className="absolute left-6 top-16 print:top-11 w-28 h-28 print:w-24 print:h-24 object-contain opacity-80 mix-blend-multiply" />}
+                  {isFinalDocument && <img src={signatory.image} alt={`Tanda tangan ${signatory.name}`} className="absolute left-1/2 -translate-x-1/2 top-14 print:top-12 w-44 h-24 print:h-20 object-contain mix-blend-multiply" />}
+                  <div className="h-36 print:h-28" />
                   <p className="font-bold underline relative">{signatory.name}</p>
                   <p className="relative">NUPTK. {signatory.nuptk}</p>
                 </>
