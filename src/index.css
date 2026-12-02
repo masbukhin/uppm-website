@@ -19,11 +19,29 @@
     visibility: visible;
   }
 
+  /* Ancestors (scroll container, framer-motion transform) must not clip
+     the sheet, or a long letter prints as one truncated page. */
+  html,
+  body,
+  #root,
+  *:has(.print-sheet) {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
   .print-sheet {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
     width: 100%;
+    height: auto;
     min-height: auto;
+    overflow: visible !important;
     border: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;
@@ -43,6 +61,18 @@
   .barcode-cell {
     background: #0f172a !important;
     forced-color-adjust: none;
+  }
+
+  /* Long member lists flow onto the next page: repeat the table header,
+     never split a row, keep the signature block together. */
+  .print-sheet thead {
+    display: table-header-group;
+  }
+
+  .print-sheet tr,
+  .print-keep {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .no-print,
